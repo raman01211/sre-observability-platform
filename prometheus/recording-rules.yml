@@ -1,0 +1,50 @@
+groups:
+  - name: slo_recording_rules
+    interval: 1m
+    rules:
+      - record: job:slo_errors_total:rate5m
+        expr: rate(http_requests_total{status=~"5.."}[5m])
+
+      - record: job:slo_total_requests:rate5m
+        expr: rate(http_requests_total[5m])
+
+      - record: job:slo_error_ratio:rate5m
+        expr: |
+          rate(http_requests_total{status=~"5.."}[5m])
+          /
+          rate(http_requests_total[5m])
+
+      - record: job:slo_success_ratio:rate5m
+        expr: |
+          1 - (
+            rate(http_requests_total{status=~"5.."}[5m])
+            /
+            rate(http_requests_total[5m])
+          )
+
+      - record: job:slo_availability_30d
+        expr: |
+          (
+            sum(rate(http_requests_total{status!~"5.."}[30d]))
+            /
+            sum(rate(http_requests_total[30d]))
+          ) * 100
+
+      - record: job:error_budget_remaining
+        expr: |
+          100 - (
+            (
+              sum(rate(http_requests_total{status=~"5.."}[30d]))
+              /
+              sum(rate(http_requests_total[30d]))
+            ) * 100
+          )
+
+      - record: job:latency_p99:rate5m
+        expr: histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+
+      - record: job:latency_p95:rate5m
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+
+      - record: job:latency_p50:rate5m
+        expr: histogram_quantile(0.50, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))

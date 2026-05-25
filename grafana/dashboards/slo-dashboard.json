@@ -1,0 +1,93 @@
+{
+  "title": "SLO / SLI Dashboard",
+  "uid": "slo-dashboard",
+  "version": 1,
+  "panels": [
+    {
+      "title": "Error Budget Remaining (30d)",
+      "type": "gauge",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent",
+          "thresholds": {
+            "steps": [
+              { "value": null, "color": "green" },
+              { "value": 80, "color": "yellow" },
+              { "value": 95, "color": "red" }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "job:error_budget_remaining",
+          "legendFormat": "Error Budget"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 }
+    },
+    {
+      "title": "SLO Availability (30d)",
+      "type": "stat",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "steps": [
+              { "value": null, "color": "red" },
+              { "value": 99.0, "color": "yellow" },
+              { "value": 99.9, "color": "green" }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "expr": "job:slo_availability_30d",
+          "legendFormat": "Availability"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 0 }
+    },
+    {
+      "title": "Error Ratio (5m)",
+      "type": "graph",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "job:slo_error_ratio:rate5m",
+          "legendFormat": "Error Ratio"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 0 }
+    },
+    {
+      "title": "Latency Percentiles (5m)",
+      "type": "graph",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "job:latency_p99:rate5m", "legendFormat": "p99" },
+        { "expr": "job:latency_p95:rate5m", "legendFormat": "p95" },
+        { "expr": "job:latency_p50:rate5m", "legendFormat": "p50" }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 }
+    },
+    {
+      "title": "Request Rate (5m)",
+      "type": "graph",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "job:slo_total_requests:rate5m",
+          "legendFormat": "Requests/s"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 }
+    }
+  ]
+}

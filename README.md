@@ -1,6 +1,52 @@
 # SRE Observability Platform
 
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?logo=opentelemetry&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 Full-stack observability implementation for Kubernetes workloads with SLO-driven alerting, distributed tracing, and real-time dashboards.
+
+[![Run Locally](https://img.shields.io/badge/Run%20Locally-Quick%20Start-blueviolet?style=for-the-badge)](https://github.com/raman01211/sre-observability-platform)
+
+## Quick Start
+
+```bash
+# Prerequisites: Docker and docker-compose
+
+# Start the full observability stack
+make up
+
+# Open Grafana dashboard
+make dashboard
+
+# Trigger a test alert
+make alert-test
+
+# View logs
+make logs
+
+# Stop everything
+make down
+```
+
+### URLs
+
+| Service | URL |
+|---------|-----|
+| Grafana | http://localhost:3000 |
+| Prometheus | http://localhost:9090 |
+| Alertmanager | http://localhost:9093 |
+| Sample App | http://localhost:8000 |
+
+**Default Grafana credentials:** `admin` / `admin`
+
+## Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/)
+- [Docker Compose](https://docs.docker.com/compose/install/) (v2+)
 
 ## Components
 
